@@ -1,3 +1,7 @@
+For any API routes besides Authenticating an account and Registering an account you will need a token. You can send your auth token in 3 different places. body.token OR query.token OR as a x-access-token header.
+
+API accepts JSON or URL-Encoded
+
 # USER
 
 ***
