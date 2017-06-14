@@ -2,6 +2,8 @@ For any API routes besides Authenticating an account and Registering an account 
 
 API accepts JSON or URL-Encoded
 
+Send me an email at Sadowskiryan@gmail.com to get a postman collection.
+
 # USER
 
 ***
