@@ -13,20 +13,26 @@ Send me an email at Sadowskiryan@gmail.com to get a postman collection.
 ### Example
 
 {
+
   "username":"CheryTr33Cutr",
+
   "password":"********",
+
   "firstName":"Abraham",
+
   "lastName":"Lincoln",
+
   "email":"CheryTr33Cutr@Wmail.net"
+
 }
 
 ### Returns
 
-{
+`{
     "success": true,
     "id": 14,
     "body": "user registered"
-}
+}`
 
 ## Authenticate Account / Get Token: POST /user/auth
 
