@@ -12,21 +12,38 @@ Send me an email at Sadowskiryan@gmail.com to get a postman collection.
 
 ### Example
 
-{ "username":"CheryTr33Cutr", "password":"********", "firstName":"Abraham", "lastName":"Lincoln", "email":"CheryTr33Cutr@Wmail.net" }
+{
+  "username":"CheryTr33Cutr",
+  "password":"********",
+  "firstName":"Abraham",
+  "lastName":"Lincoln",
+  "email":"CheryTr33Cutr@Wmail.net"
+}
 
 ### Returns
 
-{ "success": true, "obj": { "__v": 0, "username": "CheryTr33Cutr", "password": "HASH", "firstName": "Abraham", "lastName": "Lincoln", "email": "CheryTr33Cutr@Wmail.net", "_id": "5940c48e799fd672fe0a7f6c", "xp": 0, "active": true, "updated_at": "2017-06-14T05:07:26.651Z" }, "body": "user registered" }
+{
+    "success": true,
+    "id": 14,
+    "body": "user registered"
+}
 
-## Authenticate Account : POST /user/auth
+## Authenticate Account / Get Token: POST /user/auth
 
 ### Example
 
-{ "username":"CheryTr33Cutr", "password":"********" }
+{
+  "username":"CheryTr33Cutr",
+  "password":"********"
+}
 
 ### Returns
 
-{ "success": true, "token": "TOKEN", "username": "CheryTr33Cutr" }
+{
+    "success": true,
+    "token": "THIS IS YOUR TOKEN STRING",
+    "username": "CheryTr33Cutr"
+}
 
 ***
 
@@ -38,9 +55,7 @@ All endpoints below this will need a token
 
 ## Get all Users : GET /user/all
 
-### Example
-
-HEADERS: x-access-token : "***token***"
+HEADERS: x-access-token : "THIS IS YOUR TOKEN STRING"
 
 ### Returns
 
@@ -49,42 +64,8 @@ HEADERS: x-access-token : "***token***"
     "message": "all users",
     "body": [
         {
-            "id": 12,
-            "username": "rip",
-            "password": "$2a$10$Rjc5/0pM4Jl0FjbVhgFIpuJ2lvT7gAjClC3bj0TAsRGj3YkFAAGe6",
-            "email": "test1@test.net",
-            "first": "Ryan",
-            "last": "Sadowski",
-            "created": "2017-06-23T18:20:01.361Z",
-            "lastlogin": "2017-06-23T18:20:01.361Z",
-            "active": true,
-            "strength": 0,
-            "agility": 0,
-            "stamina": 0,
-            "endurance": 0,
-            "exp": 0
-        },
-        {
-            "id": 7,
-            "username": "swiftmas",
-            "password": "$2a$10$LJfM7jSWhhZ6Q6N9c1ZlI.Gkm3iP8u68smrX9gNp7xK8AlkZzl.2W",
-            "email": "llinhamel@gmail.com",
-            "first": "Collin",
-            "last": "Hamel",
-            "created": "2017-06-21T09:02:06.695Z",
-            "lastlogin": "2017-06-21T09:02:06.695Z",
-            "active": true,
-            "strength": 0,
-            "agility": 0,
-            "stamina": 0,
-            "endurance": 0,
-            "exp": 9
-        },
-        {
             "id": 1,
             "username": "nemo",
-            "password": "$2a$10$qZbM6JpBDx78OnTedNSNg.KZ.SUg9lSzyWJIPUYhM8zNE1bdJTDnG",
-            "email": "nemo@nemo.nemo",
             "first": "nemo",
             "last": "nemo",
             "created": "2017-06-21T08:56:24.728Z",
@@ -94,10 +75,116 @@ HEADERS: x-access-token : "***token***"
             "agility": 0,
             "stamina": 0,
             "endurance": 0,
-            "exp": 7
+            "exp": 20
+        },
+         .......
+        {
+            "id": 15,
+            "username": "CheryTr33Cutr",
+            "first": "Abraham",
+            "last": "Lincoln",
+            "created": "2017-06-25T09:09:38.628Z",
+            "lastlogin": "2017-06-25T09:09:38.628Z",
+            "active": true,
+            "strength": 0,
+            "agility": 0,
+            "stamina": 0,
+            "endurance": 0,
+            "exp": 0
+        }
+    ]
+
+## Get a Single User's Data : GET /user/stats/:ID
+
+HEADERS: x-access-token : "THIS IS YOUR TOKEN STRING"
+
+### Returns
+
+{
+    "success": true,
+    "message": "user stats",
+    "body": [
+        {
+            "id": 15,
+            "username": "CheryTr33Cutr",
+            "email": "CheryTr33Cutr@Wmail.net",
+            "first": "Abraham",
+            "last": "Lincoln",
+            "created": "2017-06-25T09:09:38.628Z",
+            "lastlogin": "2017-06-25T09:09:38.628Z",
+            "active": true,
+            "strength": 0,
+            "agility": 0,
+            "stamina": 0,
+            "endurance": 0,
+            "exp": 0
         }
     ]
 }
 
+***
 
+# Lifts & Workouts
 
+***
+
+## Get List of Lifts : GET /lifts/all
+
+HEADERS: x-access-token : "THIS IS YOUR TOKEN STRING"
+
+### Returns
+
+{
+    "success": true,
+    "message": "all lifts",
+    "body": [
+        {
+            "id": 1,
+            "name": "Bench Press",
+            "desc": "bench the bar dummie",
+            "muscle_group": "flex with dem pecs",
+            "pic": "( .)Y( .)"
+        },
+        {
+            "id": 2,
+            "name": "Back Squat",
+            "desc": "They make you shorter but you regain your height when you finish the rep",
+            "muscle_group": "Glootz",
+            "pic": "JUICY"
+        }
+    ]
+}
+
+## Log A completed Workout : POST /lifts/workout
+
+### Example
+
+{
+    "user_id":1,
+    "type_id":5,
+    "name":"test Workout",
+    "description":"I did a workout today, PR squat of 1000#",
+    "lifts":[
+      {
+        "lift_id":2,
+        "sets":3,
+        "reps":8,
+        "weight":1000,
+        "notes":"that was heavy"
+    },
+    {
+        "lift_id":1,
+        "sets":3,
+        "reps":8,
+        "weight":135,
+        "notes":"bench"
+    }
+  ]
+}
+
+### Returns
+
+{
+    "success": true,
+    "body": "workout registered"
+}
