@@ -4,300 +4,175 @@ API accepts JSON or URL-Encoded
 
 Send me an email at Sadowskiryan@gmail.com to get a postman collection.
 
-# USER
 
-***
 
-## Register Account : POST /user/setup
+## /USER
 
-### Example
+#### It it should Get all users
 
-{
+```javascript
 
-  "username":"CheryTr33Cutr",
+    chai.request(server)
+    .get('/user/all')
+    .end((err, res) => {
+      res.should.have.status(200);
+      res.body.should.be.a('object');
+      res.body.should.have.property('message').eql('all users');
+      res.body.should.have.property('body');
+      done();
+    });
 
-  "password":"********",
+```
 
-  "firstName":"Abraham",
+#### It should authenticate test user
 
-  "lastName":"Lincoln",
+```javascript
 
-  "email":"CheryTr33Cutr@Wmail.net"
+    chai.request(server)
+    .post('/user/auth')
+    .set('content-type', 'application/json')
+    .send({  "username":"CheryTr33Cutr",  "password":"********"})
+    .end((err, res) => {
+      res.should.have.status(201);
+      res.body.should.be.a('object');
+      token = res.body.token;
+      id = res.body.id;
+      done();
+    });
 
-}
+```
 
-### Returns
+#### It should get user stats for test user
 
-{
+```javascript
+
+    chai.request(server)
+    .get('/user/stats/' + id)
+    .set('content-type', 'application/json')
+    .end((err, res) => {
+      res.should.have.status(200);
+      res.body.should.be.a('object');
+      res.body.should.have.property('message').eql('user stats');
+      res.body.should.have.property('success').eql(true);
+      done();
+    });
+
+```
+
+#### It should delete test user
+
+```javascript
+
+
+    chai.request(server)
+    .delete('/user/rip')
+    .set('content-type', 'application/json')
+    .set('x-access-token', token)
+    .end((err, res) => {
+      res.should.have.status(201);
+      res.body.should.be.a('object');
+      res.body.should.have.property('message').eql('user deleted');
+      done();
+    });
+
+```
+
+#### It should CREATE test user
+
+```javascript
+
+
+    chai.request(server)
+    .post('/user/setup')
+    .set('content-type', 'application/json')
+    .send({"username":"CheryTr33Cutr",  "password":"********",  "firstName":"Abraham",
+    "lastName":"Lincoln",  "email":"CheryTr33Cutr@Wmail.net"})
+    .end((err, res) => {
+      res.should.have.status(201);
+      res.body.should.be.a('object');
+      res.body.should.have.property('message').eql('user registered');
+      res.body.should.have.property('success').eql(true);
+      done();
+    });
+
+```
+
+
+## Ping
+
+#### It it should Get a status
+
+```javascript
+    
+    chai.request(server)
+      .get('/')
+      .end((err, res) => {
+        res.should.have.status(200);
+        res.body.should.be.a('object');
+        res.body.should.have.property('message').eql('Server is up. Please see API documentation to use');
+        done();
+      });
+  
+```
+
+
+
+## /LIFTS
+
+#### It should authenticate test user
+
+```javascript
+    
+    chai.request(server)
+    .post('/user/auth')
+    .set('content-type', 'application/json')
+    .send({  "username":"CheryTr33Cutr",  "password":"********"})
+    .end((err, res) => {
+      res.should.have.status(201);
+      res.body.should.be.a('object');
+      token = res.body.token;
+      id = res.body.id;
+      done();
+    });
+  
+```
+
+#### It should Get the lifts
+
+```javascript
+    
+    chai.request(server)
+    .get('/lifts/all')
+    .set('content-type', 'application/json')
+    .set('x-access-token', token)
+    .end((err, res) => {
+      res.should.have.status(201);
+      res.body.should.be.a('object');
+      res.body.should.have.property('message').eql('all lifts');
+      res.body.should.have.property('success').eql(true);
+      done();
+    });
+  
+```
+
+#### It should post a workout for test user
+
+```javascript
+    
+    //console.log(token, " toek ", id , " id")
+    chai.request(server)
+    .post('/lifts/workout')
+    .set('content-type', 'application/json')
+    .set('x-access-token', token)
+    .send({"type_id":5,"name":"test Workout","description":"I did a workout today, PR squat of 1000#",
+    "lifts":[{"lift_id":1,"sets":3,"reps":8,"weight":135,"notes":"bench"}]})
+    .end((err, res) => {
+      res.should.have.status(201);
+      res.body.should.be.a('object');
+      // res.body.should.have.property('message').eql('workout registered');
+      // res.body.should.have.property('success').eql(true);
+      done();
+    });
+  
+```
 
-    "success": true,
-
-    "id": 14,
-
-    "body": "user registered"
-
-}
-
-## Authenticate Account / Get Token: POST /user/auth
-
-### Example
-
-{
-
-  "username":"CheryTr33Cutr",
-
-  "password":"********"
-
-}
-
-### Returns
-
-{
-
-    "success": true,
-
-    "token": "THIS IS YOUR TOKEN STRING",
-
-    "username": "CheryTr33Cutr"
-
-}
-
-***
-
-All endpoints below this will need a token
-
-***
-
-
-
-## Get all Users : GET /user/all
-
-HEADERS: x-access-token : "THIS IS YOUR TOKEN STRING"
-
-### Returns
-
-{
-
-    "success": true,
-
-    "message": "all users",
-
-    "body": [
-
-        {
-
-            "id": 1,
-
-            "username": "nemo",
-
-            "first": "nemo",
-
-            "last": "nemo",
-
-            "created": "2017-06-21T08:56:24.728Z",
-
-            "lastlogin": "2017-06-21T08:56:24.728Z",
-
-            "active": true,
-
-            "strength": 0,
-
-            "agility": 0,
-
-            "stamina": 0,
-
-            "endurance": 0,
-
-            "exp": 20
-
-        },
-
-         .......
-
-        {
-
-            "id": 15,
-
-            "username": "CheryTr33Cutr",
-
-            "first": "Abraham",
-
-            "last": "Lincoln",
-
-            "created": "2017-06-25T09:09:38.628Z",
-
-            "lastlogin": "2017-06-25T09:09:38.628Z",
-
-            "active": true,
-
-            "strength": 0,
-
-            "agility": 0,
-
-            "stamina": 0,
-
-            "endurance": 0,
-
-            "exp": 0
-
-        }
-
-    ]
-
-## Get a Single User's Data : GET /user/stats/:ID
-
-HEADERS: x-access-token : "THIS IS YOUR TOKEN STRING"
-
-### Returns
-
-{
-
-    "success": true,
-
-    "message": "user stats",
-
-    "body": [
-
-        {
-
-            "id": 15,
-
-            "username": "CheryTr33Cutr",
-
-            "email": "CheryTr33Cutr@Wmail.net",
-
-            "first": "Abraham",
-
-            "last": "Lincoln",
-
-            "created": "2017-06-25T09:09:38.628Z",
-
-            "lastlogin": "2017-06-25T09:09:38.628Z",
-
-            "active": true,
-
-            "strength": 0,
-
-            "agility": 0,
-
-            "stamina": 0,
-
-            "endurance": 0,
-
-            "exp": 0
-
-        }
-
-    ]
-
-}
-
-***
-
-# Lifts & Workouts
-
-***
-
-## Get List of Lifts : GET /lifts/all
-
-HEADERS: x-access-token : "THIS IS YOUR TOKEN STRING"
-
-### Returns
-
-{
-
-    "success": true,
-
-    "message": "all lifts",
-
-    "body": [
-
-        {
-
-            "id": 1,
-
-            "name": "Bench Press",
-
-            "desc": "bench the bar dummie",
-
-            "muscle_group": "flex with dem pecs",
-
-            "pic": "( .)Y( .)"
-
-        },
-
-        {
-
-            "id": 2,
-
-            "name": "Back Squat",
-
-            "desc": "They make you shorter but you regain your height when you finish the rep",
-
-            "muscle_group": "Glootz",
-
-            "pic": "JUICY"
-
-        }
-
-    ]
-
-}
-
-## Log A completed Workout : POST /lifts/workout
-
-### Example
-
-{
-
-    "user_id":1,
-
-    "type_id":5,
-
-    "name":"test Workout",
-
-    "description":"I did a workout today, PR squat of 1000#",
-
-    "lifts":[
-
-      {
-
-        "lift_id":2,
-
-        "sets":3,
-
-        "reps":8,
-
-        "weight":1000,
-
-        "notes":"that was heavy"
-
-    },
-
-    {
-
-        "lift_id":1,
-
-        "sets":3,
-
-        "reps":8,
-
-        "weight":135,
-
-        "notes":"bench"
-
-    }
-
-  ]
-
-}
-
-### Returns
-
-{
-
-    "success": true,
-
-    "body": "workout registered"
-
-}
